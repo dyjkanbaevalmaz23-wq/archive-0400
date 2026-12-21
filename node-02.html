@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NODE-02 // ARCHIVE 04:00</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="x-sector-offset" content="04:00 -> +07" />
+  <style>
+    :root {
+      --bg: #070707;
+      --fg: #d6d6d6;
+      --dim: #666666;
+      --line: #1d1d1d;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 56px 20px 80px;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--dim);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+      margin-bottom: 36px;
+      letter-spacing: 0.12em;
+    }
+    .block {
+      border: 1px solid var(--line);
+      padding: 20px;
+      margin-bottom: 20px;
+      background: #0b0b0b;
+    }
+    .label {
+      font-size: 11px;
+      color: var(--dim);
+      letter-spacing: 0.16em;
+      margin-bottom: 12px;
+    }
+    .cipher {
+      font-size: 14px;
+      line-height: 1.8;
+      word-break: break-word;
+    }
+    .decoy {
+      margin-top: 28px;
+      font-size: 12px;
+      color: #444444;
+    }
+    .decoy a {
+      color: #555555;
+      text-decoration: none;
+      border-bottom: 1px dashed #333333;
+    }
+    .prompt {
+      display: flex;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    input {
+      flex: 1;
+      background: #050505;
+      border: 1px solid var(--line);
+      color: var(--fg);
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus {
+      border-color: #525252;
+    }
+    button {
+      background: #121212;
+      border: 1px solid #2b2b2b;
+      color: var(--fg);
+      padding: 12px 18px;
+      font-family: inherit;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1c1c1c;
+    }
+    #status {
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--dim);
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <!-- ROT13 decoy: UGGCF://GENC -> trap.html | REAL FRAGMENT: 42.8746,74.5698 -->
+  <div class="wrap">
+    <div class="top">
+      <span>ARCHIVE 04:00</span>
+      <span>NODE-02</span>
+    </div>
+
+    <div class="block">
+      <div class="label">STREAM A // HEX</div>
+      <div class="cipher">5a47566a6232746c63673d3d</div>
+    </div>
+
+    <div class="block">
+      <div class="label">STREAM B // SHIFT-13</div>
+      <div class="cipher">abqr-03: fx-fuvsg-zvax</div>
+    </div>
+
+    <div class="prompt">
+      <input id="key" type="text" autocomplete="off" spellcheck="false" placeholder="ENTER DERIVED TOKEN" />
+      <button id="go" type="button">VERIFY</button>
+    </div>
+    <div id="status"></div>
+
+    <div class="decoy">
+      FALLBACK MIRROR: <a href="trap.html">SYNC_RECOVERY</a>
+    </div>
+  </div>
+
+  <script>
+    // Expected token: SHA-256 of "node-03-sk-shift" (lowercase)
+    const TARGET = "8c7b5c7d2f3f0e4b9d1a6c8e5f2a4b6c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a";
+
+    async function sha256Hex(str) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    const input = document.getElementById("key");
+    const status = document.getElementById("status");
+    let fails = 0;
+
+    async function check() {
+      const val = input.value.trim().toLowerCase();
+      if (!val) return;
+      const hash = await sha256Hex(val);
+      if (hash === TARGET) {
+        status.textContent = "ACCEPTED. RESOLVING NEXT SECTOR...";
+        window.location.href = "node-03.html";
+      } else {
+        fails++;
+        status.textContent = "MISMATCH [" + fails + "]";
+        if (fails >= 4) {
+          window.location.href = "trap.html";
+        }
+      }
+    }
+
+    document.getElementById("go").addEventListener("click", check);
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") check();
+    });
+  </script>
+</body>
+</html>
