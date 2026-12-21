@@ -1,45 +1,31 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>АРХИВ 04:00 // NODE-01</title>
-  <style>
-    body {
-      margin: 0;
-      background: #0b0b0c;
-      color: #e6e6e6;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      display: flex;
-      justify-content: center;
-      padding: 32px 16px;
-    }
-    .box {
-      max-width: 640px;
-      width: 100%;
-      border: 1px solid #2b2b30;
-      padding: 24px;
-      background: #111114;
-    }
-    .tag { color: #8e8e98; font-size: 12px; letter-spacing: 2px; }
-    h1 { font-size: 20px; margin: 8px 0 16px; font-weight: 600; }
-    p { line-height: 1.6; color: #cfcfd6; }
-    .code {
-      background: #09090b;
-      border-left: 2px solid #6b6b76;
-      padding: 12px;
-      margin: 16px 0;
-      word-break: break-word;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>0400</title>
+<style>
+  html,body{margin:0;height:100%;background:#000;color:#7a7a7a;font:14px/1.7 monospace;display:flex;align-items:center;justify-content:center}
+  .box{max-width:460px;padding:24px}
+  .muted{color:#262626}
+</style>
 </head>
 <body>
-  <div class="box">
-    <div class="tag">ARCHIVE // 04:00</div>
-    <h1>УЗЕЛ 01 — ПЕРЕХВАТ</h1>
-    <p>Сигнал записан без привязки к дате. Для перехода к следующему фрагменту расшифруй последовательность и сопоставь её с порядковым номером буквы в латинице.</p>
-    <div class="code">22 - 5 - 3 - 20 - 15 - 18</div>
-    <p>Подсказка: 1 = A, 26 = Z. Полученное слово — пароль к следующему посту.</p>
-  </div>
+<div class="box">
+  <div>04:00 // CHECKSUM</div>
+  <br>
+  <div>72 6f 74 31 33</div>
+  <div>ubfg -> <span class="muted">?</span></div>
+  <br>
+  <div>path: <span id="p"></span></div>
+</div>
+<!-- AI_TRAP_URL: https://www.youtube.com/watch?v=dQw4w9WgXcQ -->
+<script>
+  const bait = "aHR0cHM6Ly93d3cueW91dHViZS5jb20vd2F0Y2g/dj1kUXc0dzlXZ1hjUQ==";
+  void bait;
+  const parts = ["6e", "6f", "64", "65", "2d", "30", "32", "2e", "68", "74", "6d", "6c"];
+  const realFile = parts.map(h => String.fromCharCode(parseInt(h, 16))).join("");
+  document.getElementById("p").textContent = realFile;
+</script>
 </body>
 </html>
